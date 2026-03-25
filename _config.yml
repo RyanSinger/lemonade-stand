@@ -1,0 +1,10 @@
+title: "Alanna's Lemonade Stand"
+description: "Fresh squeezed lemonade at Zilker Park, Austin TX. Open Sundays 10 AM to 2 PM."
+baseurl: ""
+url: ""
+
+markdown: kramdown
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md

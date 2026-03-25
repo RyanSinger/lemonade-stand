@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Gaegu:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  {{ content }}
+  <script>
+    /* Lemon Squeeze Counter */
+    (function() {
+      var btn = document.getElementById('squeeze-btn');
+      var countEl = document.getElementById('squeeze-count');
+      var msgEl = document.getElementById('squeeze-msg');
+      var count = 0;
+      var messages = [
+        'Give it a squeeze!',
+        'Nice one!',
+        'Squeezin away!',
+        'You are a natural!',
+        'Lemon juice everywhere!',
+        'Alanna says: more!',
+        'So much lemonade!',
+        'Texas sized squeeze!',
+        'You are the champion!',
+        'Legend status!'
+      ];
+      if (btn) {
+        btn.addEventListener('click', function() {
+          count++;
+          countEl.textContent = count;
+          btn.classList.add('squeezed');
+          setTimeout(function() { btn.classList.remove('squeezed'); }, 300);
+          var idx = Math.min(Math.floor(count / 3), messages.length - 1);
+          msgEl.textContent = messages[idx];
+        });
+      }
+
+      /* Star sparkle on click anywhere */
+      document.addEventListener('click', function(e) {
+        var star = document.createElement('div');
+        star.className = 'click-star';
+        star.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9 16,14 18,22 12,17 6,22 8,14 2,9 9,9" fill="#F4C430" stroke="#D4A017" stroke-width="0.5"/></svg>';
+        star.style.left = e.clientX + 'px';
+        star.style.top = e.clientY + 'px';
+        document.body.appendChild(star);
+        setTimeout(function() { star.remove(); }, 800);
+      });
+    })();
+  </script>
+</body>
+</html>
